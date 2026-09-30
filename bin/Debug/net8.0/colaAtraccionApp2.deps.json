@@ -1,0 +1,216 @@
+using System;
+using System.Collections.Generic;
+
+class Libro
+{
+    public int Codigo { get; set; }
+    public string Titulo { get; set; }
+    public string Autor { get; set; }
+    public string Categoria { get; set; }
+
+    public Libro(int codigo, string titulo, string autor, string categoria)
+    {
+        Codigo = codigo;
+        Titulo = titulo;
+        Autor = autor;
+        Categoria = categoria;
+    }
+}
+
+class Program
+{
+    static Dictionary<int, Libro> biblioteca = new Dictionary<int, Libro>();
+    static HashSet<string> categorias = new HashSet<string>();
+
+    static void Main()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("========================================");
+            Console.WriteLine(" SISTEMA DE REGISTRO DE BIBLIOTECA");
+            Console.WriteLine("========================================");
+            Console.WriteLine("1. Registrar libro");
+            Console.WriteLine("2. Mostrar libros");
+            Console.WriteLine("3. Buscar libro");
+            Console.WriteLine("4. Mostrar categorías");
+            Console.WriteLine("5. Eliminar libro");
+            Console.WriteLine("6. Total de libros");
+            Console.WriteLine("7. Salir");
+            Console.Write("Seleccione una opción: ");
+
+            if (!int.TryParse(Console.ReadLine(), out opcion))
+            {
+                opcion = 0;
+            }
+
+            switch (opcion)
+            {
+                case 1:
+                    RegistrarLibro();
+                    break;
+
+                case 2:
+                    MostrarLibros();
+                    break;
+
+                case 3:
+                    BuscarLibro();
+                    break;
+
+                case 4:
+                    MostrarCategorias();
+                    break;
+
+                case 5:
+                    EliminarLibro();
+                    break;
+
+                case 6:
+                    TotalLibros();
+                    break;
+            }
+
+        } while (opcion != 7);
+
+        Console.WriteLine("\nGracias por utilizar el sistema.");
+    }
+
+    static void RegistrarLibro()
+    {
+        Console.Clear();
+
+        Console.Write("Código: ");
+        int codigo = int.Parse(Console.ReadLine());
+
+        if (biblioteca.ContainsKey(codigo))
+        {
+            Console.WriteLine("\nEl código ya existe.");
+            Console.ReadKey();
+            return;
+        }
+
+        Console.Write("Título: ");
+        string titulo = Console.ReadLine();
+
+        Console.Write("Autor: ");
+        string autor = Console.ReadLine();
+
+        Console.Write("Categoría: ");
+        string categoria = Console.ReadLine();
+
+        Libro libro = new Libro(codigo, titulo, autor, categoria);
+
+        biblioteca.Add(codigo, libro);
+
+        categorias.Add(categoria);
+
+        Console.WriteLine("\nLibro registrado correctamente.");
+
+        Console.ReadKey();
+    }
+
+    static void MostrarLibros()
+    {
+        Console.Clear();
+
+        Console.WriteLine("========== LIBROS REGISTRADOS ==========\n");
+
+        if (biblioteca.Count == 0)
+        {
+            Console.WriteLine("No existen libros registrados.");
+        }
+        else
+        {
+            foreach (var item in biblioteca)
+            {
+                Console.WriteLine($"Código: {item.Value.Codigo}");
+                Console.WriteLine($"Título: {item.Value.Titulo}");
+                Console.WriteLine($"Autor: {item.Value.Autor}");
+                Console.WriteLine($"Categoría: {item.Value.Categoria}");
+                Console.WriteLine("-------------------------------------");
+            }
+        }
+
+        Console.ReadKey();
+    }
+
+    static void BuscarLibro()
+    {
+        Console.Clear();
+
+        Console.Write("Ingrese el código del libro: ");
+
+        int codigo = int.Parse(Console.ReadLine());
+
+        if (biblioteca.ContainsKey(codigo))
+        {
+            Libro libro = biblioteca[codigo];
+
+            Console.WriteLine("\nLibro encontrado\n");
+
+            Console.WriteLine($"Código: {libro.Codigo}");
+            Console.WriteLine($"Título: {libro.Titulo}");
+            Console.WriteLine($"Autor: {libro.Autor}");
+            Console.WriteLine($"Categoría: {libro.Categoria}");
+        }
+        else
+        {
+            Console.WriteLine("\nLibro no encontrado.");
+        }
+
+        Console.ReadKey();
+    }
+
+    static void MostrarCategorias()
+    {
+        Console.Clear();
+
+        Console.WriteLine("======= CATEGORÍAS =======\n");
+
+        if (categorias.Count == 0)
+        {
+            Console.WriteLine("No existen categorías.");
+        }
+        else
+        {
+            foreach (string categoria in categorias)
+            {
+                Console.WriteLine(categoria);
+            }
+        }
+
+        Console.ReadKey();
+    }
+
+    static void EliminarLibro()
+    {
+        Console.Clear();
+
+        Console.Write("Ingrese el código del libro a eliminar: ");
+
+        int codigo = int.Parse(Console.ReadLine());
+
+        if (biblioteca.Remove(codigo))
+        {
+            Console.WriteLine("\nLibro eliminado correctamente.");
+        }
+        else
+        {
+            Console.WriteLine("\nNo existe ese código.");
+        }
+
+        Console.ReadKey();
+    }
+
+    static void TotalLibros()
+    {
+        Console.Clear();
+
+        Console.WriteLine($"Total de libros registrados: {biblioteca.Count}");
+
+        Console.ReadKey();
+    }
+}

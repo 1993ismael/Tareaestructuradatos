@@ -1,0 +1,15 @@
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\bin\Debug\net8.0\colaAtraccionApp2.exe
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\bin\Debug\net8.0\colaAtraccionApp2.deps.json
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\bin\Debug\net8.0\colaAtraccionApp2.runtimeconfig.json
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\bin\Debug\net8.0\colaAtraccionApp2.dll
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\bin\Debug\net8.0\colaAtraccionApp2.pdb
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.AssemblyInfoInputs.cache
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.AssemblyInfo.cs
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.csproj.CoreCompileInputs.cache
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.sourcelink.json
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.dll
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\refint\colaAtraccionApp2.dll
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.pdb
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\colaAtraccionApp2.genruntimeconfig.cache
+C:\Users\PC\.vscode-shared\programacion-csharp\colaAtraccionApp2\obj\Debug\net8.0\ref\colaAtraccionApp2.dll
